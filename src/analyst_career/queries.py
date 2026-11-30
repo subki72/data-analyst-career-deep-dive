@@ -37,7 +37,7 @@ def _validate_min_salary(min_salary_usd: float) -> float:
 def _fetch_dicts(cursor: sqlite3.Cursor) -> list[dict[str, Any]]:
     """Convert cursor rows into plain dicts regardless of connection row_factory."""
     columns = [col[0] for col in (cursor.description or ())]
-    return [dict(zip(columns, row)) for row in cursor.fetchall()]
+    return [dict(zip(columns, row, strict=True)) for row in cursor.fetchall()]
 
 
 def check_null_rows(conn: sqlite3.Connection) -> list[dict[str, Any]]:

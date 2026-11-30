@@ -10,7 +10,11 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.analyst_career.config import DEFAULT_DB_TIMEOUT_SECONDS, DEFAULT_MAX_CSV_BYTES, get_settings
+from src.analyst_career.config import (
+    DEFAULT_DB_TIMEOUT_SECONDS,
+    DEFAULT_MAX_CSV_BYTES,
+    get_settings,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -195,7 +199,7 @@ def ingest_salaries_csv(
         if replace_existing:
             conn.execute("DELETE FROM ds_salaries;")
         cleaned_df.to_sql("ds_salaries", conn, if_exists="append", index=False)
-    except (sqlite3.Error, ValueError) as exc:
+    except (sqlite3.Error, pd.errors.DatabaseError, ValueError) as exc:
         logger.error("SQLite ingestion failed for %s: %s", csv_path.name, exc)
         raise CareerDataError(f"Database ingestion constraint violation: {exc}") from exc
 
