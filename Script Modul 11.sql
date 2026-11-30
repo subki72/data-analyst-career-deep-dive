@@ -120,8 +120,8 @@ GROUP BY
 HAVING
 	avg_sal_in_usd >= 20000;
 
--- 6. Di tahun berapa, kenaikan gaji dari mid ke senior itu memiliki kenaikan yang tertinggi? 
--- (untuk pekerjaan yang berkaitan dengan data analyst yang penuh waktu
+-- 6. Di tahun berapa, kenaikan gaji dari mid ('MI') ke executive ('EX') itu memiliki kenaikan yang tertinggi?
+-- (untuk pekerjaan yang berkaitan dengan data analyst yang penuh waktu)
 WITH ds_1 AS (
 	SELECT
 		work_year,
@@ -162,4 +162,6 @@ SELECT
 FROM
 	t_year
 	LEFT JOIN ds_1 ON ds_1.work_year = t_year.work_year
-	LEFT JOIN ds_2 ON ds_2.work_year = t_year.work_year;
+	LEFT JOIN ds_2 ON ds_2.work_year = t_year.work_year
+ORDER BY
+	t_year.work_year ASC;
